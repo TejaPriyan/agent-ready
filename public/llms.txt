@@ -1,0 +1,23 @@
+# AGENT READY — Deterministic Website Audit for the Agentic Web
+
+> A deterministic Next.js website auditor that crawls up to 25 public pages (depth 2) inside an SSRF-hardened sandbox and scores 8 categories of AI agent readiness — no LLM guesswork required.
+
+- Live URL: https://tejapriyan-agent-ready.vercel.app/
+- Repository: https://github.com/TejaPriyan/agent-ready
+- Author: Teja Priyan (https://github.com/TejaPriyan)
+
+## Audited Categories
+1. **Discoverability**: `robots.txt`, `sitemap.xml`, page titles, canonical URLs, `<nav>` landmarks, internal link coverage.
+2. **Structure**: `<main>`, `<header>`, `<footer>` landmarks, single `<h1>`, sequential heading hierarchy.
+3. **Semantic Clarity**: Native `<button>` / `<a href>` controls, accessible names, `<html lang>`.
+4. **Actions**: Descriptive link/button labels, unique destination labels, real `href` destinations.
+5. **Forms**: Labeled inputs, explicit submit controls, `autocomplete` attributes, declared `action` endpoints.
+6. **Machine Data**: Schema.org JSON-LD / Microdata, Open Graph, meta description, canonical URLs, sitemap.
+7. **Accessibility**: Image `alt` attributes, language declaration, control accessible names.
+8. **Agent Protocols**: `/llms.txt`, `/agents.txt`, `/.well-known/mcp.json`, and `/robots.txt`.
+
+## Protocol References
+- Robots: https://tejapriyan-agent-ready.vercel.app/robots.txt
+- Sitemap: https://tejapriyan-agent-ready.vercel.app/sitemap.xml
+- Agent Policy: https://tejapriyan-agent-ready.vercel.app/agents.txt
+- MCP Manifest: https://tejapriyan-agent-ready.vercel.app/.well-known/mcp.json

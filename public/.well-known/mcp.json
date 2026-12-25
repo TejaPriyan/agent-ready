@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "name": "agent-ready-audit",
+  "description": "Deterministic website auditor for AI agent readiness signals (HTML semantics, accessibility, structured data, llms.txt, agents.txt, and MCP).",
+  "tools": [
+    {
+      "name": "analyze_website",
+      "description": "POST a public HTTP/HTTPS URL to /api/analyze to stream NDJSON audit stages and receive an 8-category deterministic agent-readiness report.",
+      "endpoint": "https://tejapriyan-agent-ready.vercel.app/api/analyze",
+      "method": "POST",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Public HTTP or HTTPS URL to audit"
+          }
+        },
+        "required": ["url"]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "llms_index",
+      "description": "Machine-readable documentation index for LLM agents",
+      "uri": "https://tejapriyan-agent-ready.vercel.app/llms.txt"
+    }
+  ]
+}

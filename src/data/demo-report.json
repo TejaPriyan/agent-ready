@@ -1,0 +1,173 @@
+{
+  "site": "https://shop.example",
+  "overall": 58,
+  "categories": [
+    { "category": "DISCOVERABILITY", "score": 40 },
+    { "category": "STRUCTURE", "score": 81 },
+    { "category": "SEMANTIC CLARITY", "score": 97 },
+    { "category": "ACTIONS", "score": 84 },
+    { "category": "FORMS", "score": 58 },
+    { "category": "MACHINE DATA", "score": 13 },
+    { "category": "ACCESSIBILITY", "score": 80 },
+    { "category": "AGENT PROTOCOLS", "score": 10 }
+  ],
+  "checks": [
+    { "id": "robots", "category": "DISCOVERABILITY", "label": "robots.txt detected", "weight": 5, "ratio": 1, "status": "pass", "evidence": [], "fix": "Publish /robots.txt so crawl policy is explicit." },
+    { "id": "sitemap", "category": "DISCOVERABILITY", "label": "sitemap.xml detected", "weight": 15, "ratio": 0, "status": "fail", "evidence": [{ "page": "/sitemap.xml", "text": "not found" }], "fix": "Publish /sitemap.xml listing your important pages." },
+    { "id": "titles", "category": "DISCOVERABILITY", "label": "Pages have titles", "weight": 20, "ratio": 1, "status": "pass", "evidence": [], "fix": "Give every page a unique, descriptive <title>." },
+    { "id": "canonical", "category": "DISCOVERABILITY", "label": "Canonical URLs declared", "weight": 15, "ratio": 0.25, "status": "fail", "evidence": [{ "page": "https://shop.example/products", "text": "Missing canonical" }, { "page": "https://shop.example/products/a", "text": "Missing canonical" }, { "page": "https://shop.example/products/b", "text": "Missing canonical" }], "fix": "Add <link rel=\"canonical\"> to each page." },
+    { "id": "nav", "category": "DISCOVERABILITY", "label": "Navigation landmark present", "weight": 25, "ratio": 0.25, "status": "fail", "evidence": [{ "page": "https://shop.example/products", "text": "No <nav>" }, { "page": "https://shop.example/products/a", "text": "No <nav>" }, { "page": "https://shop.example/products/b", "text": "No <nav>" }], "fix": "Wrap primary navigation in <nav>." },
+    { "id": "links", "category": "DISCOVERABILITY", "label": "Pages expose internal links", "weight": 20, "ratio": 0.25, "status": "fail", "evidence": [{ "page": "https://shop.example/products", "text": "< 3 internal links" }, { "page": "https://shop.example/products/a", "text": "< 3 internal links" }, { "page": "https://shop.example/products/b", "text": "< 3 internal links" }], "fix": "Link to related pages with real <a href> elements." },
+    { "id": "main", "category": "STRUCTURE", "label": "Main landmark present", "weight": 25, "ratio": 1, "status": "pass", "evidence": [], "fix": "Wrap primary content in a single <main>." },
+    { "id": "hf", "category": "STRUCTURE", "label": "Header and footer landmarks", "weight": 15, "ratio": 0.25, "status": "fail", "evidence": [{ "page": "https://shop.example/products", "text": "Missing header/footer" }, { "page": "https://shop.example/products/a", "text": "Missing header/footer" }, { "page": "https://shop.example/products/b", "text": "Missing header/footer" }], "fix": "Use <header> and <footer> for page chrome." },
+    { "id": "h1", "category": "STRUCTURE", "label": "Exactly one h1", "weight": 30, "ratio": 1, "status": "pass", "evidence": [], "fix": "Use one <h1> that names the page." },
+    { "id": "hier", "category": "STRUCTURE", "label": "Heading levels do not skip", "weight": 30, "ratio": 0.75, "status": "warn", "evidence": [{ "page": "https://shop.example/", "text": "Skipped h2 to h4" }], "fix": "Nest headings without skipping levels (h2 → h3, not h2 → h4)." },
+    { "id": "native", "category": "SEMANTIC CLARITY", "label": "Controls use native elements", "weight": 40, "ratio": 0.923, "status": "pass", "evidence": [{ "page": "https://shop.example/", "element": "<div onclick=\"buy()\">Buy now</div>", "text": "Buy now" }], "fix": "Replace clickable <div>/<span> with <button> or <a href>." },
+    { "id": "named", "category": "SEMANTIC CLARITY", "label": "Controls have accessible names", "weight": 35, "ratio": 1, "status": "pass", "evidence": [], "fix": "Give icon-only controls visible text or aria-label." },
+    { "id": "ctx", "category": "SEMANTIC CLARITY", "label": "Pages declare a language", "weight": 25, "ratio": 1, "status": "pass", "evidence": [], "fix": "Set <html lang=\"…\">." },
+    { "id": "generic", "category": "ACTIONS", "label": "Labels are descriptive", "weight": 40, "ratio": 0.846, "status": "warn", "evidence": [{ "page": "https://shop.example/", "element": "<a href=\"/products/a\">Learn More</a>", "text": "Learn More", "target": "https://shop.example/products/a" }, { "page": "https://shop.example/", "element": "<a href=\"/products/b\">Learn More</a>", "text": "Learn More", "target": "https://shop.example/products/b" }], "fix": "Replace labels like \"Learn More\" with specific ones, e.g. \"View pricing plans\"." },
+    { "id": "dup", "category": "ACTIONS", "label": "Same label never points to different destinations", "weight": 35, "ratio": 0.778, "status": "warn", "evidence": [{ "page": "https://shop.example/", "text": "\"Learn More\" → 2 destinations", "target": "https://shop.example/products/a" }], "fix": "Make labels unique per destination or add context via aria-label." },
+    { "id": "href", "category": "ACTIONS", "label": "Links expose a real destination", "weight": 25, "ratio": 0.9, "status": "pass", "evidence": [{ "page": "https://shop.example/", "element": "<a href=\"#\">Nothing</a>", "text": "Nothing" }], "fix": "Avoid href=\"#\"; point links at real URLs." },
+    { "id": "flabel", "category": "FORMS", "label": "Form fields are labeled", "weight": 45, "ratio": 0.5, "status": "warn", "evidence": [{ "page": "https://shop.example/", "element": "<input type=\"email\" name=\"e\">" }], "fix": "Associate every field with a <label for> or aria-label." },
+    { "id": "fsubmit", "category": "FORMS", "label": "Forms have a submit control", "weight": 25, "ratio": 1, "status": "pass", "evidence": [], "fix": "Add a <button type=submit> with a clear label." },
+    { "id": "fauto", "category": "FORMS", "label": "Email/phone/password fields set autocomplete", "weight": 20, "ratio": 0, "status": "fail", "evidence": [{ "page": "https://shop.example/", "element": "<form action=\"/c\" method=\"post\"><input type=\"email\" name=\"e\"><label for=\"n\">Name</label><input id=\"n\" name=\"n\"><button>S", "text": "1 field(s)" }], "fix": "Add autocomplete=\"email\", \"tel\", \"current-password\", etc." },
+    { "id": "fact", "category": "FORMS", "label": "Forms declare an action endpoint", "weight": 10, "ratio": 1, "status": "pass", "evidence": [], "fix": "Set an explicit action attribute." },
+    { "id": "schema", "category": "MACHINE DATA", "label": "Structured data (JSON-LD / microdata)", "weight": 35, "ratio": 0.25, "status": "fail", "evidence": [{ "page": "https://shop.example/products", "text": "No schema markup" }, { "page": "https://shop.example/products/a", "text": "No schema markup" }, { "page": "https://shop.example/products/b", "text": "No schema markup" }], "fix": "Add JSON-LD (Organization, Product, Article, BreadcrumbList) where it applies." },
+    { "id": "og", "category": "MACHINE DATA", "label": "OpenGraph metadata", "weight": 15, "ratio": 0, "status": "fail", "evidence": [{ "page": "https://shop.example/", "text": "Missing og:title, og:image" }], "fix": "Add og:title, og:description, og:image." },
+    { "id": "desc", "category": "MACHINE DATA", "label": "Meta description", "weight": 20, "ratio": 0, "status": "fail", "evidence": [{ "page": "https://shop.example/", "text": "Missing meta description" }], "fix": "Write a meta description for each page." },
+    { "id": "canon2", "category": "MACHINE DATA", "label": "Canonical URLs declared", "weight": 15, "ratio": 0.25, "status": "fail", "evidence": [{ "page": "https://shop.example/products", "text": "Missing canonical" }], "fix": "Add <link rel=\"canonical\">." },
+    { "id": "sitemap2", "category": "MACHINE DATA", "label": "sitemap.xml detected", "weight": 15, "ratio": 0, "status": "fail", "evidence": [{ "page": "/sitemap.xml", "text": "not found" }], "fix": "Publish /sitemap.xml." },
+    { "id": "alt", "category": "ACCESSIBILITY", "label": "Images have alt attributes", "weight": 40, "ratio": 0.5, "status": "warn", "evidence": [{ "page": "https://shop.example/", "element": "<img src=\"hero.png\">" }], "fix": "Add alt text (alt=\"\" for decorative images)." },
+    { "id": "lang", "category": "ACCESSIBILITY", "label": "Pages declare a language", "weight": 20, "ratio": 1, "status": "pass", "evidence": [], "fix": "Set <html lang=\"…\">." },
+    { "id": "names", "category": "ACCESSIBILITY", "label": "Controls have accessible names", "weight": 40, "ratio": 1, "status": "pass", "evidence": [], "fix": "Add visible text or aria-label to unnamed controls." },
+    { "id": "llms", "category": "AGENT PROTOCOLS", "label": "llms.txt published", "weight": 30, "ratio": 0, "status": "fail", "evidence": [{ "page": "/llms.txt", "text": "not found — LLM agents cannot discover site-specific instructions" }], "fix": "Publish /llms.txt describing your site for LLM agents. See llmstxt.org for the spec." },
+    { "id": "agents", "category": "AGENT PROTOCOLS", "label": "agents.txt published", "weight": 25, "ratio": 0, "status": "fail", "evidence": [{ "page": "/agents.txt", "text": "not found — agents have no machine-readable policy to follow" }], "fix": "Publish /agents.txt declaring agent interaction policies, allowed actions, and rate limits." },
+    { "id": "mcp", "category": "AGENT PROTOCOLS", "label": "MCP manifest (.well-known/mcp.json)", "weight": 35, "ratio": 0, "status": "fail", "evidence": [{ "page": "/.well-known/mcp.json", "text": "not found — site is not discoverable by MCP-compatible agents" }], "fix": "Publish /.well-known/mcp.json to expose tools and resources via Model Context Protocol." },
+    { "id": "robots2", "category": "AGENT PROTOCOLS", "label": "robots.txt (agent crawl policy)", "weight": 10, "ratio": 1, "status": "pass", "evidence": [], "fix": "Publish /robots.txt so agents know what they can and cannot crawl." }
+  ],
+  "findings": [
+    { "id": "llms", "category": "AGENT PROTOCOLS", "label": "llms.txt published", "weight": 30, "ratio": 0, "status": "fail", "evidence": [{ "page": "/llms.txt", "text": "not found — LLM agents cannot discover site-specific instructions" }], "fix": "Publish /llms.txt describing your site for LLM agents. See llmstxt.org for the spec.", "categories": ["AGENT PROTOCOLS"] },
+    { "id": "mcp", "category": "AGENT PROTOCOLS", "label": "MCP manifest (.well-known/mcp.json)", "weight": 35, "ratio": 0, "status": "fail", "evidence": [{ "page": "/.well-known/mcp.json", "text": "not found — site is not discoverable by MCP-compatible agents" }], "fix": "Publish /.well-known/mcp.json to expose tools and resources via Model Context Protocol.", "categories": ["AGENT PROTOCOLS"] },
+    { "id": "agents", "category": "AGENT PROTOCOLS", "label": "agents.txt published", "weight": 25, "ratio": 0, "status": "fail", "evidence": [{ "page": "/agents.txt", "text": "not found — agents have no machine-readable policy to follow" }], "fix": "Publish /agents.txt declaring agent interaction policies, allowed actions, and rate limits.", "categories": ["AGENT PROTOCOLS"] },
+    { "id": "sitemap", "category": "DISCOVERABILITY", "label": "sitemap.xml detected", "weight": 15, "ratio": 0, "status": "fail", "evidence": [{ "page": "/sitemap.xml", "text": "not found" }], "fix": "Publish /sitemap.xml listing your important pages.", "categories": ["DISCOVERABILITY", "MACHINE DATA"] },
+    { "id": "nav", "category": "DISCOVERABILITY", "label": "Navigation landmark present", "weight": 25, "ratio": 0.25, "status": "fail", "evidence": [{ "page": "https://shop.example/products", "text": "No <nav>" }], "fix": "Wrap primary navigation in <nav>.", "categories": ["DISCOVERABILITY"] },
+    { "id": "links", "category": "DISCOVERABILITY", "label": "Pages expose internal links", "weight": 20, "ratio": 0.25, "status": "fail", "evidence": [{ "page": "https://shop.example/products", "text": "< 3 internal links" }], "fix": "Link to related pages with real <a href> elements.", "categories": ["DISCOVERABILITY"] },
+    { "id": "hf", "category": "STRUCTURE", "label": "Header and footer landmarks", "weight": 15, "ratio": 0.25, "status": "fail", "evidence": [{ "page": "https://shop.example/products", "text": "Missing header/footer" }], "fix": "Use <header> and <footer> for page chrome.", "categories": ["STRUCTURE"] },
+    { "id": "hier", "category": "STRUCTURE", "label": "Heading levels do not skip", "weight": 30, "ratio": 0.75, "status": "warn", "evidence": [{ "page": "https://shop.example/", "text": "Skipped h2 to h4" }], "fix": "Nest headings without skipping levels (h2 → h3, not h2 → h4).", "categories": ["STRUCTURE"] },
+    { "id": "generic", "category": "ACTIONS", "label": "Labels are descriptive", "weight": 40, "ratio": 0.846, "status": "warn", "evidence": [{ "page": "https://shop.example/", "element": "<a href=\"/products/a\">Learn More</a>", "text": "Learn More", "target": "https://shop.example/products/a" }], "fix": "Replace labels like \"Learn More\" with specific ones, e.g. \"View pricing plans\".", "categories": ["ACTIONS"] },
+    { "id": "dup", "category": "ACTIONS", "label": "Same label never points to different destinations", "weight": 35, "ratio": 0.778, "status": "warn", "evidence": [{ "page": "https://shop.example/", "text": "\"Learn More\" → 2 destinations", "target": "https://shop.example/products/a" }], "fix": "Make labels unique per destination or add context via aria-label.", "categories": ["ACTIONS"] },
+    { "id": "flabel", "category": "FORMS", "label": "Form fields are labeled", "weight": 45, "ratio": 0.5, "status": "warn", "evidence": [{ "page": "https://shop.example/", "element": "<input type=\"email\" name=\"e\">" }], "fix": "Associate every field with a <label for> or aria-label.", "categories": ["FORMS"] },
+    { "id": "fauto", "category": "FORMS", "label": "Email/phone/password fields set autocomplete", "weight": 20, "ratio": 0, "status": "fail", "evidence": [{ "page": "https://shop.example/", "element": "<input type=\"email\" name=\"e\">", "text": "1 field(s)" }], "fix": "Add autocomplete=\"email\", \"tel\", \"current-password\", etc.", "categories": ["FORMS"] },
+    { "id": "schema", "category": "MACHINE DATA", "label": "Structured data (JSON-LD / microdata)", "weight": 35, "ratio": 0.25, "status": "fail", "evidence": [{ "page": "https://shop.example/products", "text": "No schema markup" }], "fix": "Add JSON-LD (Organization, Product, Article, BreadcrumbList) where it applies.", "categories": ["MACHINE DATA"] },
+    { "id": "og", "category": "MACHINE DATA", "label": "OpenGraph metadata", "weight": 15, "ratio": 0, "status": "fail", "evidence": [{ "page": "https://shop.example/", "text": "Missing og:title, og:image" }], "fix": "Add og:title, og:description, og:image.", "categories": ["MACHINE DATA"] },
+    { "id": "desc", "category": "MACHINE DATA", "label": "Meta description", "weight": 20, "ratio": 0, "status": "fail", "evidence": [{ "page": "https://shop.example/", "text": "Missing meta description" }], "fix": "Write a meta description for each page.", "categories": ["MACHINE DATA"] },
+    { "id": "alt", "category": "ACCESSIBILITY", "label": "Images have alt attributes", "weight": 40, "ratio": 0.5, "status": "warn", "evidence": [{ "page": "https://shop.example/", "element": "<img src=\"hero.png\">" }], "fix": "Add alt text (alt=\"\" for decorative images).", "categories": ["ACCESSIBILITY"] }
+  ],
+  "positives": [
+    { "id": "robots", "category": "DISCOVERABILITY", "label": "robots.txt detected", "weight": 5, "ratio": 1, "status": "pass", "evidence": [], "fix": "Publish /robots.txt so crawl policy is explicit.", "categories": ["DISCOVERABILITY", "AGENT PROTOCOLS"] },
+    { "id": "titles", "category": "DISCOVERABILITY", "label": "Pages have titles", "weight": 20, "ratio": 1, "status": "pass", "evidence": [], "fix": "Give every page a unique, descriptive <title>.", "categories": ["DISCOVERABILITY"] },
+    { "id": "main", "category": "STRUCTURE", "label": "Main landmark present", "weight": 25, "ratio": 1, "status": "pass", "evidence": [], "fix": "Wrap primary content in a single <main>.", "categories": ["STRUCTURE"] },
+    { "id": "h1", "category": "STRUCTURE", "label": "Exactly one h1", "weight": 30, "ratio": 1, "status": "pass", "evidence": [], "fix": "Use one <h1> that names the page.", "categories": ["STRUCTURE"] },
+    { "id": "native", "category": "SEMANTIC CLARITY", "label": "Controls use native elements", "weight": 40, "ratio": 0.923, "status": "pass", "evidence": [], "fix": "Replace clickable <div>/<span> with <button> or <a href>.", "categories": ["SEMANTIC CLARITY"] },
+    { "id": "names", "category": "ACCESSIBILITY", "label": "Controls have accessible names", "weight": 40, "ratio": 1, "status": "pass", "evidence": [], "fix": "Add visible text or aria-label to unnamed controls.", "categories": ["SEMANTIC CLARITY", "ACCESSIBILITY"] },
+    { "id": "lang", "category": "ACCESSIBILITY", "label": "Pages declare a language", "weight": 20, "ratio": 1, "status": "pass", "evidence": [], "fix": "Set <html lang=\"…\">.", "categories": ["SEMANTIC CLARITY", "ACCESSIBILITY"] },
+    { "id": "href", "category": "ACTIONS", "label": "Links expose a real destination", "weight": 25, "ratio": 0.9, "status": "pass", "evidence": [], "fix": "Avoid href=\"#\"; point links at real URLs.", "categories": ["ACTIONS"] },
+    { "id": "fsubmit", "category": "FORMS", "label": "Forms have a submit control", "weight": 25, "ratio": 1, "status": "pass", "evidence": [], "fix": "Add a <button type=submit> with a clear label.", "categories": ["FORMS"] },
+    { "id": "fact", "category": "FORMS", "label": "Forms declare an action endpoint", "weight": 10, "ratio": 1, "status": "pass", "evidence": [], "fix": "Set an explicit action attribute.", "categories": ["FORMS"] }
+  ],
+  "crawl": {
+    "pagesAnalyzed": 4,
+    "skipped": [
+      { "url": "https://shop.example/about", "reason": "redirected off-site (evil.example)" },
+      { "url": "https://shop.example/private/x", "reason": "blocked by robots.txt" },
+      { "url": "https://shop.example/missing", "reason": "HTTP 404" }
+    ],
+    "partial": false,
+    "needsRendering": [],
+    "robots": true,
+    "sitemap": false,
+    "llmsTxt": false,
+    "agentsTxt": false,
+    "mcpJson": false,
+    "actions": 13,
+    "forms": 1
+  },
+  "pages": [
+    { "url": "https://shop.example/", "title": "Example Shop — Quality Goods for Modern Living", "depth": 0, "actions": 12, "forms": 1, "schemaTypes": ["Product", "Organization"] },
+    { "url": "https://shop.example/products", "title": "All Products — Catalog", "depth": 1, "actions": 8, "forms": 0, "schemaTypes": [] },
+    { "url": "https://shop.example/products/a", "title": "Wireless Ergonomic Keyboard", "depth": 1, "actions": 3, "forms": 0, "schemaTypes": ["Product"] },
+    { "url": "https://shop.example/products/b", "title": "Precision Optical Mouse", "depth": 1, "actions": 3, "forms": 0, "schemaTypes": ["Product"] }
+  ],
+  "_pageDetails": [
+    {
+      "lang": "en",
+      "canonical": "https://shop.example/",
+      "landmarks": { "header": 1, "nav": 1, "main": 1, "footer": 1 },
+      "actions": [
+        { "type": "link", "label": "Home", "target": "https://shop.example/", "snippet": "<a href=\"/\">Home</a>", "native": true },
+        { "type": "link", "label": "Products", "target": "https://shop.example/products", "snippet": "<a href=\"/products\">Products</a>", "native": true },
+        { "type": "link", "label": "Learn More", "target": "https://shop.example/products/a", "snippet": "<a href=\"/products/a\">Learn More</a>", "native": true },
+        { "type": "link", "label": "Learn More", "target": "https://shop.example/products/b", "snippet": "<a href=\"/products/b\">Learn More</a>", "native": true },
+        { "type": "button", "label": "Buy now", "target": "", "snippet": "<div onclick=\"buy()\">Buy now</div>", "native": false },
+        { "type": "submit", "label": "Subscribe", "target": "", "snippet": "<button type=\"submit\">Subscribe</button>", "native": true },
+        { "type": "link", "label": "Cart (0)", "target": "https://shop.example/cart", "snippet": "<a href=\"/cart\">Cart (0)</a>", "native": true }
+      ],
+      "forms": [
+        {
+          "method": "post",
+          "action": "/api/subscribe",
+          "fields": 2,
+          "hasSubmit": true,
+          "missingAutocomplete": 1,
+          "unlabeled": ["<input type=\"email\" name=\"e\">"],
+          "snippet": "<form action=\"/api/subscribe\" method=\"post\"><input type=\"email\" name=\"e\"><button type=\"submit\">Subscribe</button></form>"
+        }
+      ],
+      "schemaTypes": ["Product", "Organization"],
+      "needsRendering": false,
+      "h1Count": 1,
+      "headingSkips": 1
+    },
+    {
+      "lang": "en",
+      "canonical": "",
+      "landmarks": { "header": 0, "nav": 0, "main": 1, "footer": 0 },
+      "actions": [
+        { "type": "link", "label": "Keyboard", "target": "https://shop.example/products/a", "snippet": "<a href=\"/products/a\">Keyboard</a>", "native": true },
+        { "type": "link", "label": "Mouse", "target": "https://shop.example/products/b", "snippet": "<a href=\"/products/b\">Mouse</a>", "native": true }
+      ],
+      "forms": [],
+      "schemaTypes": [],
+      "needsRendering": false,
+      "h1Count": 1,
+      "headingSkips": 0
+    },
+    {
+      "lang": "en",
+      "canonical": "",
+      "landmarks": { "header": 0, "nav": 0, "main": 1, "footer": 0 },
+      "actions": [
+        { "type": "button", "label": "Add to cart", "target": "", "snippet": "<button>Add to cart</button>", "native": true }
+      ],
+      "forms": [],
+      "schemaTypes": ["Product"],
+      "needsRendering": false,
+      "h1Count": 1,
+      "headingSkips": 0
+    },
+    {
+      "lang": "en",
+      "canonical": "",
+      "landmarks": { "header": 0, "nav": 0, "main": 1, "footer": 0 },
+      "actions": [
+        { "type": "button", "label": "Add to cart", "target": "", "snippet": "<button>Add to cart</button>", "native": true }
+      ],
+      "forms": [],
+      "schemaTypes": ["Product"],
+      "needsRendering": false,
+      "h1Count": 1,
+      "headingSkips": 0
+    }
+  ],
+  "note": "Deterministic audit of observable agent-readiness signals. Not a test of any specific AI agent."
+}

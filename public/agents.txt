@@ -1,0 +1,11 @@
+# agents.txt — Autonomous Agent Policy for AGENT READY
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /sitemap.xml
+Allow: /.well-known/mcp.json
+Allow-actions: browse, read, audit
+
+Rate-limit: 5 requests/minute on /api/analyze
+Structured-data: JSON-LD
+MCP: /.well-known/mcp.json
